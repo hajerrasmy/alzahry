@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 
-
 gsap.registerPlugin(ScrollTrigger);
 
 const articles = [
@@ -29,18 +28,20 @@ export default function CreativeCards() {
 
   useEffect(() => {
     cardsRef.current.forEach((card) => {
-      gsap.from(card, {
-        y: 50,
-        opacity: 0,
-        scale: 0.95,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 85%",
-          toggleActions: "play none none reverse",
-        },
-      });
+      if (card) {
+        gsap.from(card, {
+          y: 50,
+          opacity: 0,
+          scale: 0.95,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        });
+      }
     });
   }, []);
 
@@ -57,7 +58,7 @@ export default function CreativeCards() {
           <div
             key={idx}
             className="card"
-            ref={(el) => (cardsRef.current[idx] = el!)}
+            ref={(el) => { cardsRef.current[idx] = el! }}
           >
             <div className="card_image">
               <img src={art.img} alt={art.title} />
